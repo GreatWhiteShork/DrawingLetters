@@ -1,4 +1,4 @@
-
+var randomLetters = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
 
 var colourList = [];
 var activeColour;
@@ -16,6 +16,15 @@ function setup() {
   colourList.push(color(255,0,160));
   createCanvas(windowWidth, windowHeight);
   background(255);
+  
+  var targString = randomLetters[floor(random(randomLetters.length))];
+  console.log(targString)
+  noStroke();
+  fill(0);
+  textAlign(CENTER, CENTER);
+  textSize(min(windowWidth, windowHeight) * 0.8 );
+  text(targString, windowWidth/2, windowHeight/2 + 100);
+  
   stroke(0);
   strokeWeight(15);
   noFill();
@@ -63,24 +72,11 @@ function mouseDragged() {
   if ( prev == undefined ) {
     prev = [mouseX, mouseY];
   }
-  
-  if ( rand < 0.25 ) {
-    noFill();
-    stroke(activeColour);
-    strokeWeight(15);
-    line(pmouseX, pmouseY, mouseX, mouseY);
-    return;
-  } else {
-    if ( dist(mouseX, mouseY, prev[0], prev[1]) < 50 ) return;
-    prev = [mouseX, mouseY];
-    noStroke();
-    fill(activeColour);
-    
-    if ( rand < 0.50) circle(mouseX, mouseY, 35);
-    else if ( rand < 0.75 ) square(mouseX-17.7, mouseY-17.5, 35);
-    else if ( rand < 1.00 ) triangle(mouseX - 20, mouseY + 10, mouseX, mouseY - 25, mouseX + 20, mouseY + 10)
-  }
-  
+  noFill();
+  stroke(activeColour);
+  if ( true ) strokeWeight(sin(frameCount * 0.2) * 7 + 15)
+else strokeWeight((1.05 - 1/ dist(mouseX, mouseY, pmouseX, pmouseY))* 20);
+  line(pmouseX, pmouseY, mouseX, mouseY);
 }
 
 function mouseReleased() {
@@ -98,17 +94,11 @@ function mousePressed() {
   rand = random();
   if ( mouseY < 100 ) activeColour = colourList[floor(mouseX / windowWidth * colourList.length)];
   noStroke();
-      if ( rand < 0.25 ) {
-    fill(activeColour);
-    noStroke();
-    circle(mouseX, mouseY, 15);
-  } else {
-    fill(activeColour);
-    
-    if ( rand < 0.50) circle(mouseX, mouseY, 35);
-    else if ( rand < 0.75 ) square(mouseX-17.7, mouseY-17.5, 35);
-    else if ( rand < 1.00 ) triangle(mouseX - 20, mouseY + 10, mouseX, mouseY - 25, mouseX + 20, mouseY + 10)
-  }
+      noFill();
+  stroke(activeColour);
+  if ( true ) strokeWeight(sin(frameCount * 0.2) * 7 + 15)
+else strokeWeight((1.05 - 1/ dist(mouseX, mouseY, pmouseX, pmouseY))* 20);
+  line(pmouseX, pmouseY, mouseX, mouseY);
 }
 
 function touchStarted() {
@@ -119,16 +109,10 @@ function touchStarted() {
   if ( mouseY < 100 ) activeColour = colourList[floor(mouseX / windowWidth * colourList.length)];
   
   noStroke();
-    if ( rand < 0.25 ) {
-    fill(activeColour);
-    noStroke();
-    circle(15);
-  } else {
-    fill(activeColour);
-    
-    if ( rand < 0.50) circle(mouseX, mouseY, 35);
-    else if ( rand < 0.75 ) square(mouseX-17.7, mouseY-17.5, 35);
-    else if ( rand < 1.00 ) triangle(mouseX - 20, mouseY + 10, mouseX, mouseY - 25, mouseX + 20, mouseY + 10)
-  }
+    noFill();
+  stroke(activeColour);
+  if ( true ) strokeWeight(sin(frameCount * 0.2) * 7 + 15)
+else strokeWeight((1.05 - 1/ dist(mouseX, mouseY, pmouseX, pmouseY))* 20);
+  line(pmouseX, pmouseY, mouseX, mouseY);
   
 }
